@@ -1,32 +1,40 @@
 <script setup>
-// Props bch el Component ya3raf anehou lkteb bch yaffichih
-defineProps({
-  book: {
-    type: Object,
-    required: true
-  }
-})
+defineProps(['book'])
+defineEmits(['toggle-fav'])
 </script>
 
 <template>
   <div class="col-12 col-md-4 col-lg-3">
-    <div class="card text-center p-4 ">
-      <img :src="book.image" class="card-img-top mx-auto mb-3" style="max-height: 250px; width: auto;">
-      <div class="card-body p-0">
-        <h5 class="card-title text-primary fw-bold mb-3">{{ book.title }}</h5>
-        <p class="card-text fw-bold text-dark mb-4">{{ book.description }}</p>
-        <button class="btn btn-outline-primary btn-sm px-4">Voir plus</button>
+    <div class="card h-100 shadow-sm border-0 p-3 text-center">
+      <img :src="book.image" class="card-img-top mx-auto mb-3" style="max-height: 180px; width: auto; object-fit: contain;">
+      <div class="card-body d-flex flex-column">
+        <h6 class="fw-bold text-primary">{{ book.title }}</h6>
+        <p class="text-muted small mb-3">{{ book.author.name }}</p>
+        
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+          <button class="btn btn-sm btn-outline-primary px-3">Voir plus</button>
+          <span @click="$emit('toggle-fav', book)" style="cursor: pointer; font-size: 1.5rem;">
+            {{ book.isFavorite ? yes : no }}
+          </span>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
-
-<style scoped>  
+<style scoped>
 .card {
-  transition: transform 0.2s;
+  transition: all 0.3s ease;
 }
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
 }
 </style>
+
